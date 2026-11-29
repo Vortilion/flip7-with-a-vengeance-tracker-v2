@@ -24,6 +24,7 @@
 
 .remove-card {
   display: grid;
+  flex: 0 0 1.15rem;
   width: 1.15rem;
   height: 1.15rem;
   place-items: center;
@@ -32,7 +33,10 @@
   background: #ffffffa8;
   color: inherit;
   font-size: 1rem;
+  font-family: Arial, sans-serif;
   line-height: 1;
+  padding: 0;
+  text-align: center;
   cursor: pointer;
 }
 
