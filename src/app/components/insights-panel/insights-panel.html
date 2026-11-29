@@ -34,6 +34,25 @@
   </p>
 </section>
 
+<dialog
+  #riskDialog
+  class="risk-dialog"
+  aria-labelledby="risk-dialog-title"
+  aria-describedby="risk-dialog-description"
+  (close)="dismissRiskDialog()"
+>
+  <div class="risk-dialog-icon" aria-hidden="true">!</div>
+  <h2 id="risk-dialog-title">Consider passing</h2>
+  <p id="risk-dialog-description">
+    The chance that your next draw causes a bust is
+    <strong>{{ tracker.dangerProbability() | number: '1.2-2' }}%</strong>. Passing is recommended
+    above 20%.
+  </p>
+  <button type="button" class="button button--primary" (click)="dismissRiskDialog()">
+    Got it
+  </button>
+</dialog>
+
 <section class="panel" aria-labelledby="all-cards-title">
   <div class="panel-heading panel-heading--compact">
     <div>
