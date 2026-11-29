@@ -86,7 +86,7 @@ h1 {
     gap: 1.5rem;
   }
 
-  app-deck-panel {
+  deck-panel {
     grid-column: span 5;
   }
 

@@ -3,7 +3,7 @@ import { CardCatalogService } from '../../services/card-catalog.service';
 import { TrackerStateService } from '../../services/tracker-state.service';
 
 @Component({
-  selector: 'app-hand-panel',
+  selector: 'hand-panel',
   templateUrl: './hand-panel.html',
   styleUrl: './hand-panel.css',
 })

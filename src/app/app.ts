@@ -6,7 +6,7 @@ import { HandPanel } from './components/hand-panel/hand-panel';
 import { InsightsPanel } from './components/insights-panel/insights-panel';
 
 @Component({
-  selector: 'app-root',
+  selector: 'root',
   imports: [DeckPanel, HandPanel, InsightsPanel],
   templateUrl: './app.html',
   styleUrl: './app.css',
