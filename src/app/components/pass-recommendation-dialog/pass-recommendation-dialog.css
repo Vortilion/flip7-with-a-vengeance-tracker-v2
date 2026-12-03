@@ -24,6 +24,11 @@
   font-weight: 800;
 }
 
+.risk-dialog-icon--safe {
+  background: #e8f7ed;
+  color: #24804a;
+}
+
 .risk-dialog h2 {
   margin-top: 1rem;
 }
@@ -37,4 +42,8 @@
 .risk-dialog p strong {
   color: #bf3535;
   font-variant-numeric: tabular-nums;
+}
+
+.risk-dialog p .risk-dialog-value--safe {
+  color: #24804a;
 }

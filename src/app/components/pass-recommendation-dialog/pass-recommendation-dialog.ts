@@ -13,25 +13,23 @@ export class PassRecommendationDialog {
   readonly shouldWarn = input.required<boolean>();
 
   private readonly riskDialog = viewChild<ElementRef<HTMLDialogElement>>('riskDialog');
-  private warningDismissed = false;
+  private previousShouldWarn: boolean | undefined;
 
   constructor() {
     effect(() => {
       const shouldWarn = this.shouldWarn();
       const dialog = this.riskDialog()?.nativeElement;
+      const statusChanged = this.previousShouldWarn !== shouldWarn;
+      const isInitialStatus = this.previousShouldWarn === undefined;
+      this.previousShouldWarn = shouldWarn;
 
-      if (!shouldWarn) {
-        this.warningDismissed = false;
-        if (dialog?.open) dialog.close();
-        return;
-      }
+      if (!statusChanged || (isInitialStatus && !shouldWarn)) return;
 
-      if (!this.warningDismissed && dialog && !dialog.open) dialog.showModal();
+      if (dialog && !dialog.open) dialog.showModal();
     });
   }
 
   dismiss(): void {
-    if (this.shouldWarn()) this.warningDismissed = true;
     const dialog = this.riskDialog()?.nativeElement;
     if (dialog?.open) dialog.close();
   }
