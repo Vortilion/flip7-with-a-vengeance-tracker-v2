@@ -13,10 +13,24 @@ describe('TrackerStateService', () => {
     tracker.addToHand('5');
     expect(tracker.hand()).toEqual(['5']);
     expect(tracker.deck()['5']).toBe(4);
+    expect(tracker.drawnCards().has('5')).toBe(true);
 
     tracker.undo();
     expect(tracker.hand()).toEqual([]);
     expect(tracker.deck()['5']).toBe(5);
+    expect(tracker.drawnCards().has('5')).toBe(false);
+  });
+
+  it('only considers cards drawn from the deck eligible for stealing', () => {
+    const tracker = TestBed.inject(TrackerStateService);
+
+    expect(tracker.drawnCards().has('5')).toBe(false);
+    tracker.stealToHand('5');
+    expect(tracker.drawnCards().has('5')).toBe(false);
+    expect(tracker.hand()).toEqual([]);
+
+    tracker.playCard('5');
+    expect(tracker.drawnCards().has('5')).toBe(true);
   });
 
   it('returns hand cards to the deck and resets to a fresh game', () => {

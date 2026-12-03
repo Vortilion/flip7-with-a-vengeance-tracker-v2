@@ -34,6 +34,14 @@ export class TrackerStateService {
   readonly sortByProbability = signal(true);
   readonly history = signal<HistoryEntry[]>([]);
   readonly persistenceError = this.persistenceErrorState.asReadonly();
+  readonly drawnCards = computed(
+    () =>
+      new Set(
+        this.history()
+          .filter((entry) => entry.type === 'played' || entry.type === 'hand')
+          .map((entry) => entry.card),
+      ),
+  );
 
   readonly totalInitial = this.catalog.sum(this.catalog.makeInitialDeck());
   readonly totalLeft = computed(() => this.catalog.sum(this.deck()));
@@ -91,6 +99,7 @@ export class TrackerStateService {
   }
 
   stealToHand(card: Card): void {
+    if (!this.drawnCards().has(card)) return;
     this.hand.update((hand) => this.catalog.sortedHandAfterAdd(hand, card));
     this.addHistory({ type: 'steal', card });
   }
